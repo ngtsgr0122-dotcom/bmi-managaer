@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BEAT LAB — HIPHOP ビートメーカー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>BEAT<span>LAB</span></h1>
+    <p class="sub">ブラウザで作る HIPHOP ビート</p>
+  </header>
+
+  <main>
+    <!-- トランスポート -->
+    <section class="panel transport">
+      <button id="btn-play" class="btn play" aria-label="再生">▶ 再生</button>
+
+      <div class="ctrl">
+        <label for="bpm">BPM</label>
+        <div class="row">
+          <input id="bpm" type="number" min="60" max="180" value="90">
+          <button id="btn-tap" class="btn small">TAP</button>
+        </div>
+      </div>
+
+      <div class="ctrl">
+        <label for="swing">スウィング <output id="swing-val">0%</output></label>
+        <input id="swing" type="range" min="0" max="100" value="0">
+      </div>
+
+      <div class="ctrl">
+        <label for="lofi">Lo-Fi <output id="lofi-val">0%</output></label>
+        <input id="lofi" type="range" min="0" max="100" value="0">
+      </div>
+
+      <div class="ctrl">
+        <label for="master">マスター音量</label>
+        <input id="master" type="range" min="0" max="100" value="80">
+      </div>
+    </section>
+
+    <!-- プリセット -->
+    <section class="panel presets">
+      <span class="label">プリセット</span>
+      <button class="btn small" data-preset="boombap">Boom Bap</button>
+      <button class="btn small" data-preset="trap">Trap</button>
+      <button class="btn small" data-preset="lofi">Lo-Fi</button>
+      <button class="btn small" data-preset="oldschool">Old School</button>
+      <button id="btn-random" class="btn small accent">🎲 ランダム</button>
+      <button id="btn-clear" class="btn small ghost">クリア</button>
+    </section>
+
+    <!-- シーケンサー -->
+    <section class="panel">
+      <div id="grid" class="grid" aria-label="ステップシーケンサー"></div>
+      <p class="hint">
+        マスをクリックするたびに <span class="dot s1"></span>通常 → <span class="dot s2"></span>強め → <span class="dot s3"></span>連打(2回) → 消去 と切り替わります。右クリックで消去。
+        楽器名を押すと音を試聴できます。<kbd>Space</kbd> で再生/停止。
+      </p>
+    </section>
+
+    <!-- 書き出し -->
+    <section class="panel actions">
+      <div class="ctrl">
+        <label for="loops">書き出す小節数</label>
+        <select id="loops">
+          <option value="2">2小節</option>
+          <option value="4" selected>4小節</option>
+          <option value="8">8小節</option>
+        </select>
+      </div>
+      <button id="btn-export" class="btn">⬇ WAVで書き出し</button>
+      <button id="btn-share" class="btn ghost">🔗 共有用URLをコピー</button>
+      <p id="msg" class="msg" role="status"></p>
+    </section>
+  </main>
+
+  <footer>音はすべてブラウザ内で合成しています(サンプル音源は使用していません)。</footer>
+
+  <script src="sounds.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

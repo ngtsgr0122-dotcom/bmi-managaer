@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>J-HIPHOP Playlist Maker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>J-HIPHOP <span>Playlist Maker</span></h1>
+    <div id="auth-area">
+      <span id="user-name"></span>
+      <button id="btn-login" class="btn primary">Spotifyでログイン</button>
+      <button id="btn-logout" class="btn ghost" hidden>ログアウト</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 初期設定 -->
+    <section id="setup" class="card" hidden>
+      <h2>初期設定</h2>
+      <p>Spotify Developer Dashboard で作成したアプリの <b>Client ID</b> を入力してください。</p>
+      <p class="small">ダッシュボードの「Redirect URIs」には次のURLを登録してください:</p>
+      <div class="copy-row">
+        <code id="redirect-uri"></code>
+        <button id="btn-copy-redirect" class="btn ghost small-btn">コピー</button>
+      </div>
+      <div class="row">
+        <input id="client-id" type="text" placeholder="Client ID (32文字の英数字)" autocomplete="off">
+        <button id="btn-save-client" class="btn primary">保存</button>
+      </div>
+    </section>
+
+    <!-- 検索条件 -->
+    <section id="search" class="card">
+      <h2>曲を探す</h2>
+      <div class="field">
+        <label>ジャンル(Spotifyのジャンルタグ)</label>
+        <div id="genre-list" class="chips"></div>
+        <div class="row">
+          <input id="genre-custom" type="text" placeholder="ジャンルを追加 (例: japanese trap)">
+          <button id="btn-add-genre" class="btn ghost">追加</button>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label for="year-from">リリース年</label>
+          <div class="row tight">
+            <input id="year-from" type="number" min="1980" max="2100" placeholder="から">
+            <span>〜</span>
+            <input id="year-to" type="number" min="1980" max="2100" placeholder="まで">
+          </div>
+        </div>
+        <div class="field">
+          <label for="keyword">キーワード(任意)</label>
+          <input id="keyword" type="text" placeholder="アーティスト名・曲名など">
+        </div>
+        <div class="field">
+          <label for="target">集める曲数</label>
+          <input id="target" type="number" min="10" max="200" value="50">
+        </div>
+        <div class="field">
+          <label for="max-per-artist">1アーティストあたり最大</label>
+          <input id="max-per-artist" type="number" min="1" max="50" value="3">
+        </div>
+      </div>
+      <label class="check"><input id="shuffle" type="checkbox" checked> ランダムに選ぶ(毎回違う曲が出ます)</label>
+      <button id="btn-search" class="btn primary wide">検索する</button>
+      <p id="search-status" class="status"></p>
+    </section>
+
+    <!-- 結果 -->
+    <section id="results" class="card" hidden>
+      <div class="results-head">
+        <h2>検索結果 <span id="result-count"></span></h2>
+        <div class="row tight">
+          <button id="btn-check-all" class="btn ghost small-btn">全選択</button>
+          <button id="btn-uncheck-all" class="btn ghost small-btn">全解除</button>
+        </div>
+      </div>
+      <ul id="track-list"></ul>
+    </section>
+
+    <!-- プレイリスト作成 -->
+    <section id="create" class="card" hidden>
+      <h2>プレイリストを作成</h2>
+      <div class="field">
+        <label for="pl-name">プレイリスト名</label>
+        <input id="pl-name" type="text">
+      </div>
+      <div class="field">
+        <label for="pl-desc">説明(任意)</label>
+        <input id="pl-desc" type="text" placeholder="J-HIPHOP Playlist Maker で作成">
+      </div>
+      <label class="check"><input id="pl-public" type="checkbox"> 公開プレイリストにする</label>
+      <button id="btn-create" class="btn primary wide">選択した曲でプレイリストを作成</button>
+      <p id="create-status" class="status"></p>
+    </section>
+  </main>
+
+  <div id="player" hidden>
+    <button id="btn-close-player" class="btn ghost small-btn" aria-label="閉じる">×</button>
+    <iframe id="player-frame" title="Spotify player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
+
+  <footer>
+    <button id="btn-reset-client" class="link">Client IDを変更</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
